@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { Activity, Team, User, Workout } from '../models/index.js';
 
+
 type ServiceError = Error & { status: number };
 
 function serviceError(message: string, status = 400): ServiceError {
