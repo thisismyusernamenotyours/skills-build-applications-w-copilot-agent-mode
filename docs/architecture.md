@@ -29,7 +29,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 ## Implementation decisions
 
 Record your plan here before editing code.
-
+ 
 - Presentation tier decision: Use one reusable capability card that calls the shared API client and presents accessible loading, error, empty, and result states; keep route components responsible for their API path and result rendering.
 - Logic tier decision: Keep request validation and persistence/aggregation in explicit service functions, with routes returning the existing response envelopes and deliberate 4xx errors.
 - Data tier decision: Enforce required fields and sensible numeric bounds in Mongoose schemas; keep team members defaulted to an empty array.
