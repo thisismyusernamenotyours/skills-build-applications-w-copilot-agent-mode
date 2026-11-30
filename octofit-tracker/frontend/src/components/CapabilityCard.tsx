@@ -4,8 +4,7 @@ import { getJson } from '../api/client.js';
 type Props<T> = {
   title: string;
   description: string;
-  path: string;
-  collection: string;
+  load: () => Promise<T[]>;
   emptyMessage: string;
   renderItem: (item: T) => ReactNode;
 };
@@ -13,8 +12,7 @@ type Props<T> = {
 export function CapabilityCard<T>({
   title,
   description,
-  path,
-  collection,
+  load,
   emptyMessage,
   renderItem,
 }: Props<T>) {
@@ -27,11 +25,10 @@ export function CapabilityCard<T>({
     setLoading(true);
     setError(undefined);
 
-    getJson<Record<string, T[]>>(path)
-      .then((result) => {
-        const collectionItems = result[collection];
-        if (!Array.isArray(collectionItems)) throw new Error(`Invalid ${collection} response`);
-        if (active) setItems(collectionItems);
+    load()
+      .then((loadedItems) => {
+        if (!Array.isArray(loadedItems)) throw new Error(`Invalid ${title.toLowerCase()} response`);
+        if (active) setItems(loadedItems);
       })
       .catch((cause: unknown) => {
         if (active) setError(cause instanceof Error ? cause.message : 'Unexpected request failure');
@@ -43,7 +40,7 @@ export function CapabilityCard<T>({
     return () => {
       active = false;
     };
-  }, [collection, path]);
+  }, [load, title]);
 
   return (
     <section className="card h-100">
